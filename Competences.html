@@ -1,7 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -9,11 +11,333 @@
 
     <title>Compétences | Blog</title>
 
-    <link rel="stylesheet" href="Blog.css">
+    <style>
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+    color: #111;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    position: relative;
+    width: 100%;
+    background: #080808;
+    padding: 25px 5%;
+    z-index: 100;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.navigation a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: #e00000;
+}
+
+
+/* =========================================
+   PAGE HERO
+========================================= */
+
+.page-hero {
+    min-height: 520px;
+    padding: 140px 10% 100px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(0,0,0,0.96),
+            rgba(20,20,20,0.85)
+        );
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.red-title {
+    color: #e00000;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.page-hero h1 {
+    font-size: clamp(60px, 9vw, 125px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -5px;
+}
+
+.hero-subtitle {
+    max-width: 600px;
+    margin-top: 35px;
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   CONTENU
+========================================= */
+
+.page-content {
+    padding: 110px 10%;
+    background: #f5f5f5;
+}
+
+.page-content h2 {
+    font-size: clamp(40px, 6vw, 75px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.skills-intro {
+    max-width: 700px;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 65px;
+}
+
+
+/* =========================================
+   GRILLE DES COMPETENCES
+========================================= */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+
+    background: #cccccc;
+    border: 1px solid #cccccc;
+}
+
+
+/* =========================================
+   BLOCS INDIVIDUELS
+========================================= */
+
+.skill {
+    position: relative;
+
+    min-height: 190px;
+    padding: 35px;
+
+    background: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+
+/* NUMERO */
+
+.skill-number {
+    font-size: 12px;
+    font-weight: 800;
+    color: #e00000;
+    letter-spacing: 2px;
+}
+
+
+/* NOM DE LA COMPETENCE */
+
+.skill h3 {
+    position: relative;
+    z-index: 2;
+
+    max-width: 100%;
+
+    font-size: clamp(20px, 2.3vw, 30px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+
+    transition: color 0.35s ease;
+}
+
+
+/* EFFET AU SURVOL */
+
+.skill:hover {
+    background: #171717;
+    color: white;
+}
+
+.skill:hover h3 {
+    color: white;
+}
+
+
+/* =========================================
+   BOUTON RETOUR ACCUEIL
+========================================= */
+
+.back-home {
+    display: inline-block;
+
+    margin-top: 65px;
+
+    color: #111;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.back-home:hover {
+    color: #e00000;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    min-height: 130px;
+    padding: 40px 10%;
+
+    background: #080808;
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer p {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.footer span {
+    color: #888;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .header {
+        padding: 25px;
+    }
+
+    .navigation {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .page-hero {
+        padding: 120px 25px 80px;
+    }
+
+    .page-hero h1 {
+        font-size: 65px;
+    }
+
+    .page-content {
+        padding: 80px 25px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+
+    .skill {
+        min-height: 155px;
+        padding: 25px;
+    }
+
+    .footer {
+        padding: 35px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+}
+
+    </style>
 
 </head>
 
+
 <body>
+
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
 
 <header class="header">
 
@@ -21,7 +345,9 @@
 
         <a href="index.html">Accueil</a>
 
-        <a href="Qui suis-je.html">Qui suis-je ?</a>
+        <a href="Qui suis-je.html">
+            Qui suis-je ?
+        </a>
 
         <a href="Parcours academique et realisations academiques.html">
             Parcours académique
@@ -52,9 +378,11 @@
 </header>
 
 
-<main class="inner-page">
+<!-- =========================================
+     PRESENTATION
+========================================= -->
 
-    <!-- PRESENTATION -->
+<main class="inner-page">
 
     <section class="page-hero">
 
@@ -75,7 +403,9 @@
     </section>
 
 
-    <!-- COMPETENCES -->
+    <!-- =========================================
+         COMPETENCES
+    ========================================= -->
 
     <section class="page-content">
 
@@ -88,67 +418,133 @@
         </h2>
 
         <p class="skills-intro">
+
             Voici les principales compétences que j'ai acquises
             au cours de mon parcours académique, professionnel
             et personnel.
+
         </p>
 
 
         <div class="skills">
 
-            <div class="skill">
-                <span class="skill-number">01</span>
-                <h3>HTML / CSS / Python / LabVIEW / MATLAB</h3>
-                <span class="skill-arrow">↗</span>
-            </div>
 
             <div class="skill">
-                <span class="skill-number">02</span>
-                <h3>Théorie</h3>
-                <span class="skill-arrow">↗</span>
+
+                <span class="skill-number">
+                    01
+                </span>
+
+                <h3>
+                    HTML / CSS / Python / LabVIEW / MATLAB
+                </h3>
+
             </div>
 
-            <div class="skill">
-                <span class="skill-number">03</span>
-                <h3>Pratique</h3>
-                <span class="skill-arrow">↗</span>
-            </div>
 
             <div class="skill">
-                <span class="skill-number">04</span>
-                <h3>Créativité</h3>
-                <span class="skill-arrow">↗</span>
+
+                <span class="skill-number">
+                    02
+                </span>
+
+                <h3>
+                    Théorie
+                </h3>
+
             </div>
 
-            <div class="skill">
-                <span class="skill-number">05</span>
-                <h3>Patience</h3>
-                <span class="skill-arrow">↗</span>
-            </div>
 
             <div class="skill">
-                <span class="skill-number">06</span>
-                <h3>Pédagogie</h3>
-                <span class="skill-arrow">↗</span>
+
+                <span class="skill-number">
+                    03
+                </span>
+
+                <h3>
+                    Pratique
+                </h3>
+
             </div>
 
-            <div class="skill">
-                <span class="skill-number">07</span>
-                <h3>Organisation</h3>
-                <span class="skill-arrow">↗</span>
-            </div>
 
             <div class="skill">
-                <span class="skill-number">08</span>
-                <h3>Langue — Anglais</h3>
-                <span class="skill-arrow">↗</span>
+
+                <span class="skill-number">
+                    04
+                </span>
+
+                <h3>
+                    Créativité
+                </h3>
+
             </div>
 
+
             <div class="skill">
-                <span class="skill-number">09</span>
-                <h3>Responsabilité</h3>
-                <span class="skill-arrow">↗</span>
+
+                <span class="skill-number">
+                    05
+                </span>
+
+                <h3>
+                    Patience
+                </h3>
+
             </div>
+
+
+            <div class="skill">
+
+                <span class="skill-number">
+                    06
+                </span>
+
+                <h3>
+                    Pédagogie
+                </h3>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span class="skill-number">
+                    07
+                </span>
+
+                <h3>
+                    Organisation
+                </h3>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span class="skill-number">
+                    08
+                </span>
+
+                <h3>
+                    Langue — Anglais
+                </h3>
+
+            </div>
+
+
+            <div class="skill">
+
+                <span class="skill-number">
+                    09
+                </span>
+
+                <h3>
+                    Responsabilité
+                </h3>
+
+            </div>
+
 
         </div>
 
@@ -159,16 +555,25 @@
             ← Retour à l'accueil
         </a>
 
+
     </section>
 
 </main>
 
 
+<!-- =========================================
+     FOOTER
+========================================= -->
+
 <footer class="footer">
 
-    <p>MON PORTFOLIO</p>
+    <p>
+        MON PORTFOLIO
+    </p>
 
-    <span>© 2026 — Tous droits réservés</span>
+    <span>
+        © 2026 — Tous droits réservés
+    </span>
 
 </footer>
 
