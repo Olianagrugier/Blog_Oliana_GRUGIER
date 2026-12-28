@@ -38,33 +38,35 @@ body {
     position: relative;
     width: 100%;
     background: #080808;
-    padding: 25px 5%;
+    padding: 25px 4.7%;
     z-index: 100;
 }
 
 .navigation {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 20px;
 }
 
 .navigation a {
     position: relative;
     color: white;
     text-decoration: none;
-    font-size: 11px;
+    font-size: 16px;
     font-weight: bold;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
     transition: color 0.3s ease;
+    white-space: normal;
+    flex-shrink: 1;
 }
 
 .navigation a:hover {
     color: #e00000;
 }
-
 
 /* =========================================
    PAGE HERO
@@ -269,18 +271,14 @@ body {
 }
 
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-
 @media (max-width: 1000px) {
 
     .navigation {
-        gap: 18px;
+        gap: 10px;
     }
 
     .navigation a {
-        font-size: 10px;
+        font-size: 11px;
     }
 
 }
@@ -293,50 +291,15 @@ body {
 
     .navigation {
         flex-direction: column;
+        flex-wrap: nowrap;
         gap: 18px;
-    }
-
-    .page-hero {
-        padding: 120px 25px 80px;
-    }
-
-    .page-hero h1 {
-        font-size: 65px;
-    }
-
-    .page-content {
-        padding: 80px 25px;
-    }
-
-    .skills {
-        grid-template-columns: 1fr;
-    }
-
-    .skill {
-        min-height: 155px;
-        padding: 25px;
-    }
-
-    .footer {
-        padding: 35px 25px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
     }
 
 }
 
-    </style>
-
-</head>
-
-
-<body>
-
-
-<!-- =========================================
-     EN-TETE IDENTIQUE AUX AUTRES PAGES
-========================================= -->
+/*!-- ======================================== 
+        EN-TETE IDENTIQUE AUX AUTRES PAGES
+========================================= */
 
 <header class="header">
 
@@ -375,9 +338,9 @@ body {
 </header>
 
 
-<!-- =========================================
+/*-- =========================================
      PRESENTATION
-========================================= -->
+========================================= --*/
 
 <main class="inner-page">
 
@@ -400,9 +363,9 @@ body {
     </section>
 
 
-    <!-- =========================================
+    /*-- =========================================
          COMPETENCES
-    ========================================= -->
+    ========================================= --*/
 
     <section class="page-content">
 
@@ -558,9 +521,9 @@ body {
 </main>
 
 
-<!-- =========================================
+/*-- =========================================
      FOOTER
-========================================= -->
+========================================= -->*/
 
 <footer class="footer">
 
